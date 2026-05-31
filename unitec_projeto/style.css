@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #7494ec;
+    --primary-hover: #5a7bd8;
+    --error: #a42834;
+    --error-bg: #f8d7da;
+    --glass: rgba(255, 255, 255, 0.9);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+body {
+    background: linear-gradient(135deg, #e2e2e2 0%, #c9d6ff 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    padding: 20px;
+}
+
+.container { width: 100%; max-width: 450px; }
+
+.form-box {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    display: none;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.form-box.active { display: block; animation: fadeIn 0.5s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+h2 { text-align: center; margin-bottom: 25px; font-weight: 600; color: #444; }
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(116, 148, 236, 0.15);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+p { text-align: center; margin-top: 15px; font-size: 14px; }
+p a { color: var(--primary); text-decoration: none; font-weight: 500; }
+p a:hover { text-decoration: underline; }
+
+.error-message {
+    background: var(--error-bg);
+    color: var(--error);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+span { color: var(--primary); }
